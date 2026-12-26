@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Sword Game</title>
+<link rel="icon" href="img/icon.png">
+<meta name="description" content="A medieval sword fighting game for you and up to three friends. Download for Windows.">
+<meta property="og:title" content="Sword Game">
+<meta property="og:description" content="A medieval sword fighting game for you and up to three friends. Download for Windows.">
+<meta property="og:image" content="https://cbass-lab.github.io/sword-game-releases/img/share.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12181d;--stone:#1d262d;--ink:#e6e8e6;--dim:#a9b4ba;--flag:#c8642d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 20px/1.5 Grenze,Georgia,serif}
+a{color:#f0a070}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1,h2,h3,p,ol{margin:0}
+h1{font-size:clamp(56px,9vw,104px);font-weight:700;line-height:.95}
+h2{font-size:clamp(32px,4vw,44px);font-weight:700;line-height:1.05}
+h3{font-size:25px;font-weight:700;line-height:1.2}
+.in{padding-inline:max(5vw,16px);max-width:1320px;margin:auto}
+header{min-height:min(88vh,860px);display:flex;align-items:flex-end;background:linear-gradient(transparent 35%,#12181dd9 78%,var(--bg)),url(img/gate.webp) 55% 20%/cover}
+header .in{width:100%;padding-block:0 clamp(28px,5vw,56px)}
+header p{font-size:25px;line-height:1.35;max-width:32ch;margin:12px 0 24px}
+.get{display:inline-block;background:var(--flag);color:#fff;font-size:26px;font-weight:700;text-decoration:none;padding:13px 28px 15px}
+.get:not([href]){background:#46525a}
+.get[href]:hover{background:#b35524}
+header small{display:block;color:var(--dim);font-size:18px;margin-top:14px}
+section{padding-block:clamp(36px,5vw,72px)}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 48px;margin-top:26px}
+li p,.dim{color:var(--dim)}
+.stone{background:var(--stone)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px 72px}
+.two p{margin-top:12px;max-width:62ch}
+#notes{white-space:pre-line;overflow-wrap:anywhere}
+footer{color:var(--dim);font-size:17px;padding-block:28px 40px}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Sword Game</h1>
+<p>A medieval sword fighting game for you and up to three friends.</p>
+<a class="get" href="https://github.com/CBASS-lab/sword-game-releases/releases/latest/download/SwordGame.exe">Download for Windows</a>
+<small><span id="version">Early test version</span>. Windows 10 or 11, 64-bit.</small>
+</div></header>
+<section><div class="in">
+<h2>Install it once</h2>
+<ol>
+<li><h3>Open SwordGame.exe</h3><p>It's one small file. Pick a folder or keep the one it suggests, and it downloads the game and puts a shortcut on your desktop.</p></li>
+<li><h3>Get past the Windows warning</h3><p>Windows will say it protected your PC and that the publisher is unknown, because the game isn't signed. Click More info, then Run anyway. If your browser holds the file back, choose Keep.</p></li>
+<li><h3>Play from the shortcut</h3><p>Every time you open it, it checks for a new version and downloads only what changed.</p></li>
+</ol>
+</div></section>
+<section class="stone"><div class="in two">
+<div><h2>What's new</h2><p id="notes" class="dim">See the <a href="https://github.com/CBASS-lab/sword-game-releases/releases">list of versions</a>.</p></div>
+<div><h2>If something goes wrong</h2>
+<p class="dim">Can't join a friend? You both need the same version. Close the game and open it again from the shortcut.</p>
+<p class="dim">Game acting broken? Click Repair the game in the launcher. It checks every file and downloads only what is damaged.</p>
+<p class="dim">If an update breaks off, you keep the version you had, and the next start carries on where it stopped.</p>
+<p class="dim">No Run anyway button? Some Windows 11 PCs have Smart App Control switched on, which blocks every unsigned program. The game can't run there for now.</p>
+<p class="dim">To remove the game, delete its folder and the shortcuts.</p></div>
+</div></section>
+<footer><div class="in">The picture is concept art, not a screenshot.</div></footer>
+<script>
+{
+  fetch('https://api.github.com/repos/CBASS-lab/sword-game-releases/releases/latest').then(r => {
+    if (r.status === 404) {
+      const a = document.querySelector('.get');
+      a.textContent = 'No version out yet';
+      a.removeAttribute('href');
+    }
+    return r.ok ? r.json() : Promise.reject();
+  }).then(r => {
+    const day = new Date(r.published_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    document.getElementById('version').textContent = `Version ${r.tag_name.replace(/^v/, '')}, ${day}`;
+    if (r.body) document.getElementById('notes').textContent = r.body.replace(/\r/g, '').replace(/^[-*] /gm, '• ').replace(/[*`#]/g, '').trim();
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>
